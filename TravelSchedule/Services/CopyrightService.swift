@@ -16,17 +16,17 @@ protocol CopyrightServiceProtocol {
 final class CopyrightService: CopyrightServiceProtocol {
 
     private let client: Client
-    private let apikey: String
+    private let apiKey: String
 
-    init(client: Client, apikey: String) {
+    init(client: Client, apiKey: String) {
         self.client = client
-        self.apikey = apikey
+        self.apiKey = apiKey
     }
 
     func getCopyright() async throws -> CopyrightResponse {
         let response = try await client.getCopyright(
             query: .init(
-                apikey: apikey
+                apikey: apiKey
             )
         )
         return try response.ok.body.json
@@ -43,7 +43,7 @@ func testFetchCopyright() {
 
             let service = CopyrightService(
                 client: dependencies.client,
-                apikey: dependencies.apiKey
+                apiKey: dependencies.apiKey
             )
             logger.info("Fetching copyright...")
             let copyright = try await service.getCopyright()

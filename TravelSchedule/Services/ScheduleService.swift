@@ -17,11 +17,11 @@ protocol ScheduleServiceProtocol {
 final class ScheduleService: ScheduleServiceProtocol {
 
     private let client: Client
-    private let apikey: String
+    private let apiKey: String
 
-    init(client: Client, apikey: String) {
+    init(client: Client, apiKey: String) {
         self.client = client
-        self.apikey = apikey
+        self.apiKey = apiKey
     }
 
     func getSchedule(stationCode: String)
@@ -30,7 +30,7 @@ final class ScheduleService: ScheduleServiceProtocol {
 
         let response = try await client.getStationSchedule(
             query: .init(
-                apikey: apikey,
+                apikey: apiKey,
                 station: stationCode
             )
         )
@@ -46,12 +46,12 @@ func testFetchSchedule() {
 
             let service = ScheduleService(
                 client: dependencies.client,
-                apikey: dependencies.apiKey
+                apiKey: dependencies.apiKey
             )
 
             logger.info("Fetching schedule...")
             let schedule = try await service.getSchedule(
-                stationCode: "s9600213"
+                stationCode: TestServicesMocks.stationCode
             )
 
             print("Successfully fetched schedule: \(schedule)")  //оставил print для запуска с Canvas

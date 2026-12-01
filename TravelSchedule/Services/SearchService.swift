@@ -17,11 +17,11 @@ protocol SearchServiceProtocol {
 final class SearchService: SearchServiceProtocol {
 
     private let client: Client
-    private let apikey: String
+    private let apiKey: String
 
-    init(client: Client, apikey: String) {
+    init(client: Client, apiKey: String) {
         self.client = client
-        self.apikey = apikey
+        self.apiKey = apiKey
     }
 
     func getScheduleBetweenStations(from: String, to: String)
@@ -30,7 +30,7 @@ final class SearchService: SearchServiceProtocol {
 
         let response = try await client.getScheduleBetweenStations(
             query: .init(
-                apikey: apikey,
+                apikey: apiKey,
                 from: from,
                 to: to
             )
@@ -47,13 +47,13 @@ func testSearchService() {
 
             let service = SearchService(
                 client: dependencies.client,
-                apikey: dependencies.apiKey
+                apiKey: dependencies.apiKey
             )
 
             logger.info("Fetching search results...")
             let search = try await service.getScheduleBetweenStations(
-                from: "s9602498",
-                to: "s9603500"
+                from: TestServicesMocks.from,
+                to: TestServicesMocks.to
             )
 
             print("Successfully fetched search results: \(search)")  //оставил print для запуска с Canvas

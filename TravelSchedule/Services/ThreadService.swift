@@ -17,11 +17,11 @@ protocol ThreadServiceProtocol {
 final class ThreadService: ThreadServiceProtocol {
 
     private let client: Client
-    private let apikey: String
+    private let apiKey: String
 
-    init(client: Client, apikey: String) {
+    init(client: Client, apiKey: String) {
         self.client = client
-        self.apikey = apikey
+        self.apiKey = apiKey
     }
 
     func getRouteStations(uid: String)
@@ -30,7 +30,7 @@ final class ThreadService: ThreadServiceProtocol {
 
         let response = try await client.getRouteStations(
             query: .init(
-                apikey: apikey,
+                apikey: apiKey,
                 uid: uid
             )
         )
@@ -46,12 +46,12 @@ func testFetchThreadService() {
 
             let service = ThreadService(
                 client: dependencies.client,
-                apikey: dependencies.apiKey
+                apiKey: dependencies.apiKey
             )
 
             logger.info("Fetching route stations...")
             let stations = try await service.getRouteStations(
-                uid: "7111_0_9602498_g25_4"
+                uid: TestServicesMocks.uid
             )
 
             print("Successfully fetched route stations: \(stations)")  //оставил print для запуска с Canvas

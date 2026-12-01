@@ -17,11 +17,11 @@ protocol NearestStationsServiceProtocol {
 final class NearestStationsService: NearestStationsServiceProtocol {
 
     private let client: Client
-    private let apikey: String
+    private let apiKey: String
 
-    init(client: Client, apikey: String) {
+    init(client: Client, apiKey: String) {
         self.client = client
-        self.apikey = apikey
+        self.apiKey = apiKey
     }
 
     func getNearestStations(lat: Double, lng: Double, distance: Int)
@@ -29,10 +29,10 @@ final class NearestStationsService: NearestStationsServiceProtocol {
     {
         let response = try await client.getNearestStations(
             query: .init(
-                apikey: apikey,  // Передаём API-ключ
-                lat: lat,  // Передаём широту
-                lng: lng,  // Передаём долготу
-                distance: distance  // Передаём дистанцию
+                apikey: apiKey,
+                lat: lat,
+                lng: lng,
+                distance: distance
             )
         )
         return try response.ok.body.json
@@ -47,14 +47,14 @@ func testFetchStations() {
 
             let service = NearestStationsService(
                 client: dependencies.client,
-                apikey: dependencies.apiKey
+                apiKey: dependencies.apiKey
             )
 
             logger.info("Fetching stations...")
             let stations = try await service.getNearestStations(
-                lat: 59.864177,
-                lng: 30.319163,
-                distance: 50
+                lat: TestServicesMocks.latitude,
+                lng: TestServicesMocks.longitude,
+                distance: TestServicesMocks.distance
             )
 
             print("Successfully fetched stations: \(stations)")  //оставил print для запуска с Canvas

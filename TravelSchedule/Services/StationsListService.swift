@@ -18,17 +18,17 @@ protocol StationsListServiceProtocol {
 final class StationsListService: StationsListServiceProtocol {
 
     private let client: Client
-    private let apikey: String
+    private let apiKey: String
 
-    init(client: Client, apikey: String) {
+    init(client: Client, apiKey: String) {
         self.client = client
-        self.apikey = apikey
+        self.apiKey = apiKey
     }
 
     func getAllStations() async throws -> AllStationsResponse {
         let response = try await client.getAllStations(
             query: .init(
-                apikey: apikey
+                apikey: apiKey
             )
         )
         let body = try response.ok.body.text_html_charset_utf_hyphen_8
@@ -52,7 +52,7 @@ func testStationsList() {
 
             let service = StationsListService(
                 client: dependencies.client,
-                apikey: dependencies.apiKey
+                apiKey: dependencies.apiKey
             )
             logger.info("Fetching stations list...")
             let stations = try await service.getAllStations()

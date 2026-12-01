@@ -17,11 +17,11 @@ protocol CarrierServiceProtocol {
 final class CarrierService: CarrierServiceProtocol {
 
     private let client: Client
-    private let apikey: String
+    private let apiKey: String
 
-    init(client: Client, apikey: String) {
+    init(client: Client, apiKey: String) {
         self.client = client
-        self.apikey = apikey
+        self.apiKey = apiKey
     }
 
     func getCarrier(carrierCode: String)
@@ -30,7 +30,7 @@ final class CarrierService: CarrierServiceProtocol {
 
         let response = try await client.getCarrierInfo(
             query: .init(
-                apikey: apikey,
+                apikey: apiKey,
                 code: carrierCode
             )
         )
@@ -46,12 +46,12 @@ func testFetchCarrier() {
 
             let service = CarrierService(
                 client: dependencies.client,
-                apikey: dependencies.apiKey
+                apiKey: dependencies.apiKey
             )
 
             logger.info("Fetching carrier...")
             let carrier = try await service.getCarrier(
-                carrierCode: "8565"
+                carrierCode: TestServicesMocks.carrierCode
             )
 
             print("Successfully fetched carrier: \(carrier)")  //оставил print для запуска с Canvas

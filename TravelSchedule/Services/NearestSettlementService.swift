@@ -17,11 +17,11 @@ protocol NearestSettlementServiceProtocol {
 final class NearestSettlementService: NearestSettlementServiceProtocol {
 
     private let client: Client
-    private let apikey: String
+    private let apiKey: String
 
-    init(client: Client, apikey: String) {
+    init(client: Client, apiKey: String) {
         self.client = client
-        self.apikey = apikey
+        self.apiKey = apiKey
     }
 
     func getNearestSettlement(lat: Double, lng: Double) async throws
@@ -29,7 +29,7 @@ final class NearestSettlementService: NearestSettlementServiceProtocol {
     {
         let response = try await client.getNearestSettlement(
             query: .init(
-                apikey: apikey,
+                apikey: apiKey,
                 lat: lat,
                 lng: lng
             )
@@ -47,13 +47,13 @@ func testFetchNearestSettlement() {
 
             let service = NearestSettlementService(
                 client: dependencies.client,
-                apikey: dependencies.apiKey
+                apiKey: dependencies.apiKey
             )
 
             logger.info("Fetching settlement...")
             let settlement = try await service.getNearestSettlement(
-                lat: 59.864177,  // Пример координат
-                lng: 30.319163  // Пример координат
+                lat: TestServicesMocks.latitude,
+                lng: TestServicesMocks.longitude
             )
 
             print("Successfully fetched settlement: \(settlement)")  //оставил print для запуска с Canvas
