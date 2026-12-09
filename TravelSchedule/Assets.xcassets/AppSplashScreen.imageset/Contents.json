@@ -1,0 +1,68 @@
+{
+  "images": [
+    {
+      "filename": "SplashScreen@1x.png",
+      "idiom": "universal",
+      "scale": "1x",
+      "resizing": {
+        "mode": "9-part",
+        "cap-insets": {
+          "top": 1,
+          "bottom": 1,
+          "left": 1,
+          "right": 1
+        },
+        "center": {
+          "mode": "stretch",
+          "width": 373,
+          "height": 810
+        }
+      }
+    },
+    {
+      "filename": "SplashScreen@2x.png",
+      "idiom": "universal",
+      "scale": "2x",
+      "resizing": {
+        "mode": "9-part",
+        "cap-insets": {
+          "top": 2,
+          "bottom": 2,
+          "left": 2,
+          "right": 2
+        },
+        "center": {
+          "mode": "stretch",
+          "width": 746,
+          "height": 1620
+        }
+      }
+    },
+    {
+      "filename": "SplashScreen@3x.png",
+      "idiom": "universal",
+      "scale": "3x",
+      "resizing": {
+        "mode": "9-part",
+        "cap-insets": {
+          "top": 3,
+          "bottom": 3,
+          "left": 3,
+          "right": 3
+        },
+        "center": {
+          "mode": "stretch",
+          "width": 1119,
+          "height": 2430
+        }
+      }
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "template-rendering-intent": "original"
+  }
+}
