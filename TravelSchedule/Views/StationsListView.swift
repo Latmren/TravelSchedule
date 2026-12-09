@@ -12,14 +12,13 @@ struct StationsListView: View {
     @State private var searchString: String = ""
     @Binding var direction: RouteEndpoint?
     @Binding var isPresented: Bool
-    var searchResults: [Station] {
-        if searchString.isEmpty {
-            return city.stations
-        } else {
-            return city.stations.filter {
+    private var searchResults: [Station] {
+        searchString.isEmpty
+            ? city.stations
+            : city.stations.filter {
                 $0.name.localizedCaseInsensitiveContains(searchString)
             }
-        }
+
     }
 
     var body: some View {
@@ -47,7 +46,7 @@ struct StationsListView: View {
 
 #Preview {
     StationsListView(
-        city: mockCities[0],
+        city: MockData.cities[0],
         direction: .constant(nil),
         isPresented: .constant(true)
     )

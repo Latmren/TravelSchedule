@@ -46,7 +46,7 @@ struct JourneyFiltersView: View {
                     Button {
                         isPresented = false
                     } label: {
-                        Image(systemName: "chevron.left")
+                        Image(systemName: SystemIcon.back.rawValue)
                             .foregroundStyle(.primary)
                     }
                 }
@@ -55,7 +55,7 @@ struct JourneyFiltersView: View {
             .background(Color.ypWhite)
         }
     }
-    
+
     private func applyButton() -> some View {
         Button {
             appliedPeriods = selectedPeriods
@@ -68,7 +68,7 @@ struct JourneyFiltersView: View {
                 .frame(maxWidth: .infinity)
                 .frame(height: 60)
                 .background(Color.ypBlue)
-                .cornerRadius(16)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
         }
     }
 
@@ -118,8 +118,8 @@ struct JourneyFiltersView: View {
 
                             Image(
                                 systemName: includeTransfers == option
-                                    ? "largecircle.fill.circle"
-                                    : "circle"
+                                    ? SystemIcon.radioSelected.rawValue
+                                    : SystemIcon.radioUnselected.rawValue
                             )
                             .font(.system(size: 24))
                         }

@@ -12,18 +12,16 @@ struct CityListView: View {
     @State private var searchString: String = ""
     @Binding var direction: RouteEndpoint?
     @Binding var isPresented: Bool
-    var searchResults: [City] {
-        if searchString.isEmpty {
-            return mockCities
-        } else {
-            return mockCities.filter {
+    private var searchResults: [City] {
+        searchString.isEmpty
+            ? MockData.cities
+            : MockData.cities.filter {
                 $0.name.localizedCaseInsensitiveContains(searchString)
             }
-        }
     }
     var body: some View {
         NavigationStack {
-            VStack(spacing: 16){
+            VStack(spacing: 16) {
                 SearchBarView(searchText: $searchString)
                 List(searchResults) { city in
                     NavigationLink(city.name, value: city)
@@ -44,19 +42,19 @@ struct CityListView: View {
                         isPresented: $isPresented
                     )
                 }
-                
+
                 .navigationTitle("Выбор города")
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button {
                             isPresented = false
                         } label: {
-                            Image(systemName: "chevron.left")
+                            Image(systemName: SystemIcon.back.rawValue)
                                 .foregroundStyle(.primary)
                         }
                     }
                 }
-                
+
                 .navigationBarTitleDisplayMode(.inline)
             }.background(Color.ypWhite)
         }

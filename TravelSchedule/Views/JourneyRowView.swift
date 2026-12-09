@@ -20,7 +20,7 @@ struct JourneyRowView: View {
                     .frame(width: imageHeight, height: imageHeight)
                     .padding(1)
                     .background(Color.ypWhiteUniversal)
-                    .cornerRadius(12)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
                     .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 8))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(journey.carrierName)
@@ -75,10 +75,10 @@ struct JourneyRowView: View {
         }
         .padding(14)
         .background(Color.ypLightGray)
-        .cornerRadius(24)
+        .clipShape(RoundedRectangle(cornerRadius: 24))
     }
 }
 
 #Preview {
-    JourneyRowView(journey: mockJourneys[1])
+    JourneyRowView(journey: MockData.journeys[1])
 }

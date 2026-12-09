@@ -17,7 +17,7 @@ struct SearchBarView: View {
     var body: some View {
         HStack(spacing: 0) {
             HStack(spacing: 0) {
-                Image(systemName: "magnifyingglass")
+                Image(systemName: SystemIcon.search.rawValue)
                     .resizable()
                     .frame(width: 17, height: 17)
                     .foregroundColor(colorScheme == .dark ? Color.ypGray : Color.ypBlackUniversal)
@@ -33,7 +33,7 @@ struct SearchBarView: View {
                     Button(
                         action: { searchText = "" },
                         label: {
-                            Image(systemName: "xmark.circle.fill")
+                            Image(systemName: SystemIcon.clearSearch.rawValue)
                                 .foregroundColor(colorScheme == .dark ? Color.ypGray : Color.ypBlackUniversal)
                         }
                     )
@@ -43,7 +43,7 @@ struct SearchBarView: View {
             .padding(.horizontal, 10)
             .frame(height: 37)
             .background(Color.ypSearchBar)
-            .cornerRadius(10)
+            .clipShape(RoundedRectangle(cornerRadius: 10))
 
             if isSearching {
                 Button("Отмена") {

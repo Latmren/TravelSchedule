@@ -19,8 +19,8 @@ struct CheckboxToggleStyle: ToggleStyle {
                 Spacer()
 
                 Image(systemName: configuration.isOn
-                      ? "checkmark.square.fill"
-                      : "square")
+                      ? SystemIcon.checkboxSelected.rawValue
+                      : SystemIcon.checkboxUnselected.rawValue)
                     .font(.system(size: 24))
             }
             .foregroundStyle(.ypBlack)

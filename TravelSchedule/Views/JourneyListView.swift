@@ -9,7 +9,7 @@ import SwiftUI
 
 struct JourneyListView: View {
     @Binding var isPresented: Bool
-    @State var showTimeTweaks: Bool = false
+    @State private var showTimeTweaks = false
     @State private var selectedJourney: Journey?
     @State private var selectedPeriods: Set<DeparturePeriod> = []
     @State private var includeTransfers = true
@@ -17,7 +17,7 @@ struct JourneyListView: View {
     let to: RouteEndpoint
 
     private var filteredJourneys: [Journey] {
-        mockJourneys.filter { journey in
+        MockData.journeys.filter { journey in
             let hour = Calendar.current.component(
                 .hour,
                 from: journey.departure
@@ -97,7 +97,7 @@ struct JourneyListView: View {
                     Button {
                         isPresented = false
                     } label: {
-                        Image(systemName: "chevron.left")
+                        Image(systemName: SystemIcon.back.rawValue)
                             .foregroundStyle(.primary)
                     }
                 }
@@ -131,7 +131,7 @@ struct JourneyListView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: 60)
         .background(Color.ypBlue)
-        .cornerRadius(16)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
         .padding(.horizontal, 16)
         .fullScreenCover(isPresented: isPresented) {
             JourneyFiltersView(
@@ -147,12 +147,12 @@ struct JourneyListView: View {
     JourneyListView(
         isPresented: .constant(true),
         from: RouteEndpoint(
-            city: mockCities[0],
-            station: mockCities[0].stations[1]
+            city: MockData.cities[0],
+            station: MockData.cities[0].stations[1]
         ),
         to: RouteEndpoint(
-            city: mockCities[1],
-            station: mockCities[1].stations[0]
+            city: MockData.cities[1],
+            station: MockData.cities[1].stations[0]
         )
     )
 }

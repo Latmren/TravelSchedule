@@ -15,8 +15,8 @@ struct RouteSelectionView: View {
     @State private var showJourneys = false
 
     var body: some View {
-        VStack(alignment: .center, spacing: 16) {
-            HStack(alignment: .center, spacing: 16) {
+        VStack(spacing: 16) {
+            HStack(spacing: 16) {
 
                 VStack(spacing: 0) {
                     directionButton(
@@ -32,13 +32,13 @@ struct RouteSelectionView: View {
                 }
                 .frame(height: 96)
                 .background(Color.ypWhiteUniversal)
-                .cornerRadius(16)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
 
                 reverseButton()
             }
             .padding()
             .background(Color.ypBlue)
-            .cornerRadius(16)
+            .clipShape(RoundedRectangle(cornerRadius: 16))
             if let from, let to {
                 searchButton(isPresented: $showJourneys, from: from, to: to)
             }
@@ -91,7 +91,7 @@ struct RouteSelectionView: View {
         }
         .frame(width: 150)
         .background(Color.ypBlue)
-        .cornerRadius(16)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
         .fullScreenCover(isPresented: isPresented) {
             JourneyListView(isPresented: isPresented, from: from, to: to)
         }
@@ -105,7 +105,7 @@ struct RouteSelectionView: View {
         }
         .frame(width: 36, height: 36)
         .background(Color.ypWhiteUniversal)
-        .cornerRadius(40)
+        .clipShape(Circle())
     }
 }
 
