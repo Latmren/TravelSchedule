@@ -1,0 +1,114 @@
+//
+//  ScheduleView.swift
+//  TravelSchedule
+//
+//  Created by Dmitry Zherebyatnikov on 06.12.2026.
+//
+
+import SwiftUI
+
+struct RouteSelectionView: View {
+    @State private var from: RouteEndpoint?
+    @State private var to: RouteEndpoint?
+    @State private var showFromCities = false
+    @State private var showToCities = false
+    @State private var showJourneys = false
+
+    var body: some View {
+        VStack(spacing: 16) {
+            HStack(spacing: 16) {
+
+                VStack(spacing: 0) {
+                    directionButton(
+                        "Откуда",
+                        direction: $from,
+                        isPresented: $showFromCities
+                    )
+                    directionButton(
+                        "Куда",
+                        direction: $to,
+                        isPresented: $showToCities
+                    )
+                }
+                .frame(height: 96)
+                .background(Color.ypWhiteUniversal)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+
+                reverseButton()
+            }
+            .padding()
+            .background(Color.ypBlue)
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+            if let from, let to {
+                searchButton(isPresented: $showJourneys, from: from, to: to)
+            }
+            Spacer()
+        }
+        .padding()
+        .background(Color.ypWhite)
+    }
+
+    private func swap() {
+        (from, to) = (to, from)
+    }
+
+    private func directionButton(
+        _ title: String,
+        direction: Binding<RouteEndpoint?>,
+        isPresented: Binding<Bool>
+    ) -> some View {
+        Button {
+            isPresented.wrappedValue = true
+        } label: {
+            Text(
+                direction.wrappedValue?.title ?? title
+            )
+            .font(.system(size: 17))
+            .foregroundStyle(
+                direction.wrappedValue != nil ? .ypBlackUniversal : .ypGray
+            )
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(14)
+        }
+        .frame(height: 48)
+        .fullScreenCover(isPresented: isPresented) {
+            CityListView(direction: direction, isPresented: isPresented)
+        }
+    }
+
+    private func searchButton(
+        isPresented: Binding<Bool>,
+        from: RouteEndpoint,
+        to: RouteEndpoint
+    ) -> some View {
+        Button {
+            isPresented.wrappedValue = true
+        } label: {
+            Text("Найти")
+                .foregroundStyle(.ypWhiteUniversal)
+                .padding()
+                .font(.system(size: 17, weight: .bold))
+        }
+        .frame(width: 150)
+        .background(Color.ypBlue)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .fullScreenCover(isPresented: isPresented) {
+            JourneyListView(isPresented: isPresented, from: from, to: to)
+        }
+    }
+
+    private func reverseButton() -> some View {
+        Button {
+            swap()
+        } label: {
+            Image(.reverseButton)
+        }
+        .frame(width: 36, height: 36)
+        .background(Color.ypWhiteUniversal)
+        .clipShape(Circle())
+    }
+}
+
+#Preview {
+    RouteSelectionView()
+}

@@ -1,2 +1,8 @@
 # API credentials
 Secrets.xcconfig
+
+# Xcode user-specific data
+xcuserdata/
+
+# Educational views
+TravelSchedule/Views/EducationViews/*
