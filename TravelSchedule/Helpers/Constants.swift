@@ -5,6 +5,8 @@
 //  Created by Dmitry Zherebyatnikov on 02.12.2026.
 //
 
+import CoreFoundation
+
 enum TestServicesMocks {
     static let latitude = 59.864177
     static let longitude = 30.319163
@@ -16,4 +18,8 @@ enum TestServicesMocks {
     static let uid = "7111_0_9602498_g25_4"
 }
 
+extension CGFloat {
+    static let progressBarCornerRadius: CGFloat = 6
+    static let progressBarHeight: CGFloat = 6
+}
 

@@ -10,12 +10,21 @@ import SwiftUI
 struct RouteSelectionView: View {
     @State private var from: RouteEndpoint?
     @State private var to: RouteEndpoint?
+    @State private var stories = MockData.stories
     @State private var showFromCities = false
     @State private var showToCities = false
     @State private var showJourneys = false
+    @State private var selectedStoryIndex = 0
+    @State private var isStoriesPresented = false
 
     var body: some View {
-        VStack(spacing: 16) {
+        let initialStoryIndex = selectedStoryIndex
+        
+        VStack(spacing: 20) {
+            StoriesCollectionView(stories: stories) { selectedIndex in
+                selectedStoryIndex = selectedIndex
+                isStoriesPresented = true
+            }
             HStack(spacing: 16) {
 
                 VStack(spacing: 0) {
@@ -39,12 +48,21 @@ struct RouteSelectionView: View {
             .padding()
             .background(Color.ypBlue)
             .clipShape(RoundedRectangle(cornerRadius: 16))
+            .padding(.horizontal, 16)
+
             if let from, let to {
                 searchButton(isPresented: $showJourneys, from: from, to: to)
             }
+
             Spacer()
         }
-        .padding()
+        .fullScreenCover(isPresented: $isStoriesPresented) {
+            StoriesView(
+                stories: $stories,
+                initialStoryIndex: initialStoryIndex
+            )
+        }
+        
         .background(Color.ypWhite)
     }
 

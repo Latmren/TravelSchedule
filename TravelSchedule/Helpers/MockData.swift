@@ -5,11 +5,93 @@
 //  Created by Dmitry Zherebyatnikov on 07.12.2026.
 //
 
-import Foundation
+import UIKit
 
 struct MockData {
 
     private static let dateFormatter = ISO8601DateFormatter()
+    
+
+    static let story1 = Story(
+        id: 0,
+        backgroundImage: .story01Page01,
+        previewImage: .story01Preview,
+        titleText: "Люди дороги",
+        bodyText: "За каждым маршрутом стоит машинист и команда, которая заботится о безопасной дороге."
+    )
+
+    static let story2 = Story(
+        id: 1,
+        backgroundImage: .story02Page01,
+        previewImage: .story02Preview,
+        titleText: "Проводник рядом",
+        bodyText: "Проводник встречает пассажиров, помогает с посадкой и делает поездку комфортнее."
+    )
+
+    static let story3 = Story(
+        id: 2,
+        backgroundImage: .story03Page01,
+        previewImage: .story03Preview,
+        titleText: "Встречи в пути",
+        bodyText: "У каждого своя дорога. Иногда случайный разговор становится лучшим воспоминанием о поездке."
+    )
+
+    static let story4 = Story(
+        id: 3,
+        backgroundImage: .story04Page01,
+        previewImage: .story04Preview,
+        titleText: "Ваше купе",
+        bodyText: "Выберите удобное место заранее, чтобы спокойно устроиться и наслаждаться дорогой."
+    )
+
+    static let story5 = Story(
+        id: 4,
+        backgroundImage: .story05Page01,
+        previewImage: .story05Preview,
+        titleText: "Зимний маршрут",
+        bodyText: "Снежные леса, тихие станции и красивые виды за окном. Зима создана для поездок."
+    )
+
+    static let story6 = Story(
+        id: 5,
+        backgroundImage: .story06Page01,
+        previewImage: .story06Preview,
+        titleText: "За город",
+        bodyText: "Откройте небольшие станции и зелёные пейзажи. Иногда лучший отдых совсем рядом."
+    )
+
+    static let story7 = Story(
+        id: 6,
+        backgroundImage: .story07Page02,
+        previewImage: .story07Preview,
+        titleText: "Вкусные места",
+        bodyText: "Загляните на местный рынок, попробуйте сезонные продукты и узнайте вкус нового города."
+    )
+
+    static let story8 = Story(
+        id: 7,
+        backgroundImage: .story08Page01,
+        previewImage: .story08Preview,
+        titleText: "Музыка в пути",
+        bodyText: "Живая музыка, попутчики и знакомые мелодии превращают обычную дорогу в историю."
+    )
+
+    static let story9 = Story(
+        id: 8,
+        backgroundImage: .story09Page01,
+        previewImage: .story09Preview,
+        titleText: "Время в пути",
+        bodyText: "Возьмите любимую книгу и отправляйтесь навстречу новым местам и впечатлениям."
+    )
+
+    static let stories: [Story] = [
+        story1, story2, story3,
+        story4, story5, story6,
+        story7, story8, story9
+    ]
+
+
+
 
     static let cities: [City] = [
         City(
@@ -63,6 +145,54 @@ struct MockData {
             ]
         ),
     ]
+    
+    
+    
+    
+    static let carriers: [Components.Schemas.Carrier] = [
+        Components.Schemas.Carrier(
+            code: 900001,
+            contacts: nil,
+            url: "https://www.rzd.ru/",
+            title: "ОАО «РЖД»",
+            phone: "+7 (800) 000-00-01",
+            address: nil,
+            logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/RZD.svg/960px-RZD.svg.png",
+            email: "rzd@example.com",
+            codes: nil
+        ),
+        Components.Schemas.Carrier(
+            code: 900002,
+            contacts: nil,
+            url: "https://www.fpc.ru/",
+            title: "АО «ФПК»",
+            phone: "+7 (800) 000-00-02",
+            address: nil,
+            logo: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Federalpkrzd.png",
+            email: nil,
+            codes: nil
+        ),
+        Components.Schemas.Carrier(
+            code: 900003,
+            contacts: nil,
+            url: "https://grandtrain.ru/",
+            title: "АО ТК «Гранд Сервис Экспресс»",
+            phone: "+7 (800) 000-00-03",
+            address: nil,
+            logo: "https://joy-tex.ru/image/cachewebp/gallery_rb/catalog/portfolio/grand-servis-ekspress-rzhd/grand-servis-ekspress-rzhd-foto-000-600x6000HA.webp",
+            email: "gse@example.com",
+            codes: nil
+        )
+    ]
+
+    static func carrier(for code: Int) -> CarrierInfo? {
+        guard let carrier = carriers.first(where: { $0.code == code }) else {
+            return nil
+        }
+
+        return CarrierInfo(carrier: carrier)
+    }
+
 
     static let journeys: [Journey] = {
         let moscow = cities[0].stations[1]

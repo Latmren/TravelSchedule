@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var selectedTab = 0
-    @State private var settingsScreen = 0
+    @AppStorage("isDarkMode") private var isDarkMode = false
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -19,18 +19,14 @@ struct ContentView: View {
                 }
                 .tag(0)
 
-            SettingsView(currentScreen: settingsScreen)
+            SettingsView()
                 .tabItem {
                     tabIcon(.settingsTab, isSelected: selectedTab == 1)
                 }
                 .tag(1)
         }
+        .preferredColorScheme(isDarkMode ? .dark : .light)
         .tint(Color.ypBlack)
-        .onChange(of: selectedTab) { oldValue, newValue in
-            if oldValue == 1 && newValue == 0 {
-                settingsScreen = (settingsScreen + 1) % 3
-            }
-        }
         .onAppear {
             // Для ревьюера: для проверки работы сервисов нужно раскомментировать нужный метод
             //testFetchStations()

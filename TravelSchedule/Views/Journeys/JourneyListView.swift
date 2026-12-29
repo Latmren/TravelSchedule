@@ -104,7 +104,7 @@ struct JourneyListView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $selectedJourney) { journey in
-                CarrierDetailsView()
+                CarrierDetailsView(journey: journey)
             }
             .background(Color.ypWhite)
         }
