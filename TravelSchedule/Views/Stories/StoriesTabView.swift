@@ -5,7 +5,6 @@
 //  Created by Dmitry Zherebyatnikov on 14.12.2026.
 //
 
-
 import SwiftUI
 
 private enum StoryControl {
@@ -22,12 +21,14 @@ struct StoriesTabView: View {
             TabView(selection: $currentStoryIndex) {
                 ForEach(stories) { story in
                     StoryView(story: story)
+                        .tag(story.id)
                         .onTapGesture { location in
                             if location.x < geometry.size.width / 2 {
                                 didTapStory(.back)
                             } else {
                                 didTapStory(.forward)
                             }
+
                         }
                 }
             }

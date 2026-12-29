@@ -55,6 +55,7 @@ struct StoriesView: View {
             stories[newValue].isViewed = true
         })
         .background(.ypBlackUniversal)
+        .preferredColorScheme(.dark)
     }
 
 }

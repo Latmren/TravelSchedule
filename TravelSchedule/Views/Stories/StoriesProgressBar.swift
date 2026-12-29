@@ -49,7 +49,9 @@ struct StoriesProgressBar: View {
             .onReceive(timer) { _ in
                 timerTick()
             }.onChange(of: currentStoryIndex) { _, newIndex in
-                currentProgress = timerConfiguration.progress(for: newIndex)
+                withAnimation {
+                    currentProgress = timerConfiguration.progress(for: newIndex)
+                }
             }
     }
     private func timerTick() {
