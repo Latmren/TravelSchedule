@@ -18,8 +18,10 @@ struct TimerConfiguration {
     ) {
         self.storiesCount = storiesCount
         self.timerTickInterval = timerTickInterval
-        self.progressPerTick =
-            1.0 / CGFloat(storiesCount) / secondsPerStory
-            * timerTickInterval
+        
+        let progressPerStory = 1.0 / CGFloat(storiesCount)
+        let progressPerSecond = progressPerStory / secondsPerStory
+
+        self.progressPerTick = progressPerSecond * timerTickInterval
     }
 }

@@ -38,7 +38,7 @@ struct StoriesProgressBar: View {
     var body: some View {
         ProgressBar(numberOfSections: storiesCount, progress: currentProgress)
             .padding(.top, 30)
-            .padding(.horizontal, 12)
+            .padding(.horizontal, LayoutConstants.spacing12)
             .onAppear {
                 timer = Self.makeTimer(configuration: timerConfiguration)
                 cancellable = timer.connect()

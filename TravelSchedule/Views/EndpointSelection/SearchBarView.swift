@@ -24,8 +24,8 @@ struct SearchBarView: View {
 
                 TextField(placeholder, text: $searchText)
                     .focused($isSearching)
-                    .font(.system(size: 17))
-                    .padding(.leading, 8)
+                    .font(.regular17)
+                    .padding(.leading, LayoutConstants.spacing8)
                     .autocorrectionDisabled(true)
                     .autocapitalization(.none)
 
@@ -40,10 +40,10 @@ struct SearchBarView: View {
 
                 }
             }
-            .padding(.horizontal, 10)
+            .padding(.horizontal, LayoutConstants.spacing10)
             .frame(height: 37)
             .background(Color.ypSearchBar)
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .clipShape(RoundedRectangle(cornerRadius: LayoutConstants.rounding10))
 
             if isSearching {
                 Button("Отмена") {
@@ -51,10 +51,10 @@ struct SearchBarView: View {
                     isSearching = false
                 }
                 .foregroundStyle(.blue)
-                .padding(.leading, 14)
+                .padding(.leading, LayoutConstants.spacing14)
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, LayoutConstants.spacing16)
     }
 }
 

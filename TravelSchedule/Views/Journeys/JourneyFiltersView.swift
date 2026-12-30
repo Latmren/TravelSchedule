@@ -34,13 +34,13 @@ struct JourneyFiltersView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: LayoutConstants.spacing16) {
                 departurePeriodSection()
                 transferSection()
                 Spacer()
                 applyButton()
             }
-            .padding(16)
+            .padding(LayoutConstants.spacing16)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
@@ -64,18 +64,18 @@ struct JourneyFiltersView: View {
         } label: {
             Text("Применить")
                 .foregroundStyle(.ypWhiteUniversal)
-                .font(.system(size: 17, weight: .bold))
+                .font(.bold17)
                 .frame(maxWidth: .infinity)
-                .frame(height: 60)
+                .frame(height: LayoutConstants.height60)
                 .background(Color.ypBlue)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .clipShape(RoundedRectangle(cornerRadius: LayoutConstants.rounding16))
         }
     }
 
     private func departurePeriodSection() -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: LayoutConstants.spacing16) {
             Text("Время отправления")
-                .font(.system(size: 24, weight: .bold))
+                .font(.bold24)
 
             VStack {
                 ForEach(DeparturePeriod.allCases, id: \.self) { period in
@@ -94,7 +94,7 @@ struct JourneyFiltersView: View {
                             }
                         )
                     )
-                    .frame(height: 60)
+                    .frame(height: LayoutConstants.height60)
                 }
             }
             .toggleStyle(CheckboxToggleStyle())
@@ -102,9 +102,9 @@ struct JourneyFiltersView: View {
     }
 
     private func transferSection() -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: LayoutConstants.spacing16) {
             Text("Показывать варианты с пересадками")
-                .font(.system(size: 24, weight: .bold))
+                .font(.bold24)
 
             VStack {
                 ForEach([true, false], id: \.self) { option in
@@ -121,13 +121,13 @@ struct JourneyFiltersView: View {
                                     ? SystemIcon.radioSelected.rawValue
                                     : SystemIcon.radioUnselected.rawValue
                             )
-                            .font(.system(size: 24))
+                            .font(.regular24)
                         }
                         .foregroundStyle(.ypBlack)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .frame(height: 60)
+                    .frame(height: LayoutConstants.height60)
                 }
             }
         }

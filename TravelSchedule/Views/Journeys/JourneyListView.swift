@@ -42,13 +42,13 @@ struct JourneyListView: View {
         NavigationStack {
             VStack(alignment: .leading) {
                 Text("\(from.title) → \(to.title)")
-                    .font(.system(size: 24, weight: .bold))
+                    .font(.bold24)
                     .padding(
                         EdgeInsets(
-                            top: 16,
-                            leading: 16,
+                            top: LayoutConstants.spacing16,
+                            leading: LayoutConstants.spacing16,
                             bottom: 0,
-                            trailing: 16
+                            trailing: LayoutConstants.spacing16
                         )
                     )
 
@@ -74,12 +74,12 @@ struct JourneyListView: View {
                     .listStyle(.plain)
                     .scrollIndicators(.hidden)
                     .contentMargins(.bottom, 66, for: .scrollContent)
-                    .clipShape(RoundedRectangle(cornerRadius: 24))
-                    .padding(.horizontal, 16)
+                    .clipShape(RoundedRectangle(cornerRadius: LayoutConstants.rounding24))
+                    .padding(.horizontal, LayoutConstants.spacing16)
                     .overlay {
                         if filteredJourneys.isEmpty {
                             Text("Вариантов нет")
-                                .font(.system(size: 24, weight: .bold))
+                                .font(.bold24)
                                 .foregroundStyle(.ypBlack)
                         }
                     }
@@ -120,7 +120,7 @@ struct JourneyListView: View {
         } label: {
             Text("Уточнить время")
                 .foregroundStyle(.ypWhiteUniversal)
-                .font(.system(size: 17, weight: .bold))
+                .font(.bold17)
             if !selectedPeriods.wrappedValue.isEmpty
                 || !includeTransfers.wrappedValue
             {
@@ -129,10 +129,10 @@ struct JourneyListView: View {
                     .frame(width: 8, height: 8)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: 60)
+        .frame(maxWidth: .infinity, maxHeight: LayoutConstants.height60)
         .background(Color.ypBlue)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
-        .padding(.horizontal, 16)
+        .clipShape(RoundedRectangle(cornerRadius: LayoutConstants.rounding16))
+        .padding(.horizontal, LayoutConstants.spacing16)
         .fullScreenCover(isPresented: isPresented) {
             JourneyFiltersView(
                 isPresented: isPresented,

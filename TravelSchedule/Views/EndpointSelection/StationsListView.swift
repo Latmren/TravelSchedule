@@ -22,7 +22,7 @@ struct StationsListView: View {
     }
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: LayoutConstants.spacing16) {
             SearchBarView(searchText: $searchString)
             List(searchResults) { station in
                 Button(station.name) {
@@ -35,7 +35,7 @@ struct StationsListView: View {
             .overlay {
                 if searchResults.isEmpty {
                     Text("Станция не найдена")
-                        .font(.system(size: 24, weight: .bold))
+                        .font(.bold24)
                         .foregroundStyle(.ypBlack)
                 }
             }

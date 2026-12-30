@@ -21,7 +21,7 @@ struct CityListView: View {
     }
     var body: some View {
         NavigationStack {
-            VStack(spacing: 16) {
+            VStack(spacing: LayoutConstants.spacing16) {
                 SearchBarView(searchText: $searchString)
                 List(searchResults) { city in
                     NavigationLink(city.name, value: city)
@@ -31,7 +31,7 @@ struct CityListView: View {
                 .overlay {
                     if searchResults.isEmpty {
                         Text("Город не найден")
-                            .font(.system(size: 24, weight: .bold))
+                            .font(.bold24)
                             .foregroundStyle(.ypBlack)
                     }
                 }

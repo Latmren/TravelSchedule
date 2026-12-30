@@ -20,12 +20,12 @@ struct RouteSelectionView: View {
     var body: some View {
         let initialStoryIndex = selectedStoryIndex
         
-        VStack(spacing: 20) {
+        VStack(spacing: LayoutConstants.spacing20) {
             StoriesCollectionView(stories: stories) { selectedIndex in
                 selectedStoryIndex = selectedIndex
                 isStoriesPresented = true
             }
-            HStack(spacing: 16) {
+            HStack(spacing: LayoutConstants.spacing16) {
 
                 VStack(spacing: 0) {
                     directionButton(
@@ -41,14 +41,14 @@ struct RouteSelectionView: View {
                 }
                 .frame(height: 96)
                 .background(Color.ypWhiteUniversal)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .clipShape(RoundedRectangle(cornerRadius: LayoutConstants.rounding16))
 
                 reverseButton()
             }
             .padding()
             .background(Color.ypBlue)
-            .clipShape(RoundedRectangle(cornerRadius: 16))
-            .padding(.horizontal, 16)
+            .clipShape(RoundedRectangle(cornerRadius: LayoutConstants.rounding16))
+            .padding(.horizontal, LayoutConstants.spacing16)
 
             if let from, let to {
                 searchButton(isPresented: $showJourneys, from: from, to: to)
@@ -81,12 +81,12 @@ struct RouteSelectionView: View {
             Text(
                 direction.wrappedValue?.title ?? title
             )
-            .font(.system(size: 17))
+            .font(.regular17)
             .foregroundStyle(
                 direction.wrappedValue != nil ? .ypBlackUniversal : .ypGray
             )
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(14)
+            .padding(LayoutConstants.spacing14)
         }
         .frame(height: 48)
         .fullScreenCover(isPresented: isPresented) {
@@ -105,11 +105,11 @@ struct RouteSelectionView: View {
             Text("Найти")
                 .foregroundStyle(.ypWhiteUniversal)
                 .padding()
-                .font(.system(size: 17, weight: .bold))
+                .font(.bold17)
         }
         .frame(width: 150)
         .background(Color.ypBlue)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .clipShape(RoundedRectangle(cornerRadius: LayoutConstants.rounding16))
         .fullScreenCover(isPresented: isPresented) {
             JourneyListView(isPresented: isPresented, from: from, to: to)
         }

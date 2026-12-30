@@ -12,7 +12,7 @@ struct JourneyRowView: View {
 
     var body: some View {
         let imageHeight: Double = 36
-        VStack(spacing: 14) {
+        VStack(spacing: LayoutConstants.spacing14) {
             HStack(alignment: .top, spacing: 4) {
                 Image(journey.logoName)
                     .resizable()
@@ -20,15 +20,15 @@ struct JourneyRowView: View {
                     .frame(width: imageHeight, height: imageHeight)
                     .padding(1)
                     .background(Color.ypWhiteUniversal)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 8))
+                    .clipShape(RoundedRectangle(cornerRadius: LayoutConstants.rounding12))
+                    .padding(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: LayoutConstants.spacing8))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(journey.carrierName)
-                        .font(.system(size: 17))
+                        .font(.regular17)
                         .foregroundColor(.ypBlackUniversal)
                     if journey.hasTransfers {
                         Text("С пересадкой в Костроме")
-                            .font(.system(size: 12))
+                            .font(.regular12)
                             .foregroundStyle(.ypRed)
 
                     }
@@ -38,7 +38,7 @@ struct JourneyRowView: View {
                     journey.departure.formatted(
                         .dateTime.day().month(.wide)
                     )
-                ).font(.system(size: 12))
+                ).font(.regular12)
                     .foregroundColor(.ypBlackUniversal)
             }
             HStack {
@@ -46,7 +46,7 @@ struct JourneyRowView: View {
                     journey.departure.formatted(
                         .dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits)
                     )
-                ).font(.system(size: 17))
+                ).font(.regular17)
                     .foregroundColor(.ypBlackUniversal)
                 Rectangle()
                     .fill(Color.ypGray)
@@ -59,7 +59,7 @@ struct JourneyRowView: View {
                                 width: .wide
                             )
                         )
-                ).font(.system(size: 12))
+                ).font(.regular12)
                     .foregroundColor(.ypBlackUniversal)
                 Rectangle()
                     .fill(Color.ypGray)
@@ -68,14 +68,14 @@ struct JourneyRowView: View {
                     journey.arrival.formatted(
                         .dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits)
                     )
-                ).font(.system(size: 17))
+                ).font(.regular17)
                     .foregroundColor(.ypBlackUniversal)
 
             }
         }
-        .padding(14)
+        .padding(LayoutConstants.spacing14)
         .background(Color.ypLightGray)
-        .clipShape(RoundedRectangle(cornerRadius: 24))
+        .clipShape(RoundedRectangle(cornerRadius: LayoutConstants.rounding24))
     }
 }
 

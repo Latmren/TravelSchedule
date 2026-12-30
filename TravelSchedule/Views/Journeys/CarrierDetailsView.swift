@@ -7,6 +7,10 @@
 
 import SwiftUI
 
+private enum Constants {
+    static let logoHeight: CGFloat = 104
+}
+
 struct CarrierDetailsView: View {
     let journey: Journey
     private var carrier: CarrierInfo? {
@@ -14,9 +18,9 @@ struct CarrierDetailsView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: LayoutConstants.spacing16) {
             ZStack {
-                Color(.ypWhiteUniversal)
+                Color.ypWhiteUniversal
                 if let logo = carrier?.logo,
                     let url = URL(string: logo)
                 {
@@ -29,58 +33,58 @@ struct CarrierDetailsView: View {
                             image
                                 .resizable()
                                 .scaledToFit()
-                                .padding(16)
+                                .padding(LayoutConstants.spacing16)
 
                         case .failure:
                             Image(journey.logoName)
                                 .resizable()
                                 .scaledToFit()
-                                .padding(16)
+                                .padding(LayoutConstants.spacing16)
 
                         @unknown default:
                             Image(journey.logoName)
                                 .resizable()
                                 .scaledToFit()
-                                .padding(16)
+                                .padding(LayoutConstants.spacing16)
                         }
                     } 
                 } else {
                     Image(journey.logoName)
                         .resizable()
                         .scaledToFit()
-                        .padding(16)
+                        .padding(LayoutConstants.spacing16)
                 }
             }
-            .frame(height: 104)
-            .clipShape(RoundedRectangle(cornerRadius: 24))
+            .frame(height: Constants.logoHeight)
+            .clipShape(RoundedRectangle(cornerRadius: LayoutConstants.rounding24))
             Text(carrier?.title ?? journey.carrierName)
-                .font(.system(size: 24, weight: .bold))
+                .font(.bold24)
                 .foregroundColor(.ypBlack)
-                .padding(.vertical, 16)
+                .padding(.vertical, LayoutConstants.spacing16)
             if let email = carrier?.email, !email.isEmpty {
                 VStack(alignment: .leading) {
                     Text("E-mail")
-                        .font(.system(size: 17, weight: .regular))
+                        .font(.regular17)
                         .foregroundColor(.ypBlack)
                     Text(email)
-                        .font(.system(size: 12))
+                        .font(.regular12)
                         .foregroundColor(.ypBlue)
                 }
             }
             if let phone = carrier?.phone, !phone.isEmpty {
                 VStack(alignment: .leading) {
                     Text("Телефон")
-                        .font(.system(size: 17, weight: .regular))
+                        .font(.regular17)
                         .foregroundColor(.ypBlack)
                     Text(phone)
-                        .font(.system(size: 12))
+                        .font(.regular12)
                         .foregroundColor(.ypBlue)
                 }
             }
-            //Text("\(journey)")
+
             Spacer()
         }
-        .padding(16)
+        .padding(LayoutConstants.spacing16)
         .navigationTitle("Информация о перевозчике")
         .background(Color.ypWhite)
     }

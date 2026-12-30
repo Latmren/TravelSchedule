@@ -28,7 +28,7 @@ struct StoriesView: View {
                 stories: stories,
                 currentStoryIndex: $currentStoryIndex
             )
-            .clipShape(RoundedRectangle(cornerRadius: 40))
+            .clipShape(RoundedRectangle(cornerRadius: LayoutConstants.rounding40))
 
             StoriesProgressBar(
                 storiesCount: stories.count,
@@ -46,7 +46,7 @@ struct StoriesView: View {
             )
             CloseButton(action: { dismiss() })
                 .padding(.top, 57)
-                .padding(.trailing, 12)
+                .padding(.trailing, LayoutConstants.spacing12)
         }
         .onAppear{
             stories[currentStoryIndex].isViewed = true

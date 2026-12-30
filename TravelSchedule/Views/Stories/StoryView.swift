@@ -18,9 +18,9 @@ struct StoryView: View {
                         .scaledToFill()
                 }
                 .clipped()
-                .clipShape(RoundedRectangle(cornerRadius: 40))
+                .clipShape(RoundedRectangle(cornerRadius: LayoutConstants.rounding40))
 
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: LayoutConstants.spacing16) {
                 Text(story.titleText)
                     .font(.bold34)
                     .foregroundStyle(.ypWhiteUniversal)
@@ -31,8 +31,8 @@ struct StoryView: View {
                     .lineLimit(3)
             }.frame(maxWidth: .infinity, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.vertical, 40)
-                .padding(.horizontal, 16)
+                .padding(.vertical, LayoutConstants.spacing40)
+                .padding(.horizontal, LayoutConstants.spacing16)
         }
     }
 }

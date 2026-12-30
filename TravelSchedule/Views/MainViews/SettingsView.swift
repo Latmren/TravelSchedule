@@ -16,7 +16,7 @@ struct SettingsView: View {
             Toggle("Темная тема", isOn: $darkIsEnabled)
                 .tint(.ypBlue)
                 .foregroundStyle(.ypBlack)
-                .frame(height: 60)
+                .frame(height: LayoutConstants.height60)
             Button {
                 showAgreement = true
             } label: {
@@ -26,21 +26,21 @@ struct SettingsView: View {
                     Image(systemName: "chevron.right")
                 }
                 .foregroundStyle(.ypBlack)
-                .frame(height: 60)
+                .frame(height: LayoutConstants.height60)
             }.fullScreenCover(isPresented: $showAgreement) {
                 UserAgreementView()
             }
 
             Spacer()
-            VStack(spacing: 16) {
+            VStack(spacing: LayoutConstants.spacing16) {
                 Text("Приложение использует API «Яндекс.Расписания»")
-                    .font(.system(size: 12))
+                    .font(.regular12)
                 Text("Версия 1.0 (beta)")
-                    .font(.system(size: 12))
+                    .font(.regular12)
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 24)
+        .padding(.horizontal, LayoutConstants.spacing16)
+        .padding(.vertical, LayoutConstants.spacing24)
         .background(.ypWhite)
     }
 }

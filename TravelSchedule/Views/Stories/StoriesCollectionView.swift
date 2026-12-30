@@ -7,6 +7,11 @@
 
 import SwiftUI
 
+private enum Constants {
+    static let storyHeight: CGFloat = 140
+    static let storyWidth: CGFloat = 92
+}
+
 struct StoriesCollectionView: View {
     let stories: [Story]
     let onStorySelected: (Int) -> Void
@@ -15,7 +20,7 @@ struct StoriesCollectionView: View {
     var body: some View {
         
         ScrollView(.horizontal, showsIndicators: false) {
-            LazyHStack(alignment: .center, spacing: 12) {
+            LazyHStack(alignment: .center, spacing: LayoutConstants.spacing12) {
                 ForEach(Array(stories.enumerated()), id: \.element.id) {
                     index,
                     story in
@@ -32,20 +37,20 @@ struct StoriesCollectionView: View {
                                 }
 
                             Text(story.titleText)
-                                .font(.system(size: 12))
+                                .font(.regular12)
                                 .foregroundStyle(.ypWhiteUniversal)
                                 .lineLimit(3).frame(
                                     maxWidth: .infinity,
                                     alignment: .leading
                                 )
                                 .fixedSize(horizontal: false, vertical: true)
-                                .padding(.vertical, 16)
-                                .padding(.horizontal, 8)
-                        }.frame(width: 92, height: 140)
+                                .padding(.vertical, LayoutConstants.spacing16)
+                                .padding(.horizontal, LayoutConstants.spacing8)
+                        }.frame(width: Constants.storyWidth, height: Constants.storyHeight)
                             .clipped()
-                            .clipShape(RoundedRectangle(cornerRadius: 16))
+                            .clipShape(RoundedRectangle(cornerRadius: LayoutConstants.rounding16))
                             .overlay {
-                                RoundedRectangle(cornerRadius: 16)
+                                RoundedRectangle(cornerRadius: LayoutConstants.rounding16)
                                     .strokeBorder(
                                         story.isViewed ? .clear : .ypBlue,
                                         lineWidth: 4
@@ -56,8 +61,8 @@ struct StoriesCollectionView: View {
 
             }
             .fixedSize(horizontal: false, vertical: true)
-            .padding(.vertical, 24)
-            .padding(.horizontal, 16)
+            .padding(.vertical, LayoutConstants.spacing24)
+            .padding(.horizontal, LayoutConstants.spacing16)
         }
     }
 }

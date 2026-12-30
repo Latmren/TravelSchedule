@@ -86,7 +86,7 @@ struct UserAgreementView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color(.ypWhite)
+                Color.ypWhite
                 if let url = URL(
                     string: "https://yandex.ru/legal/practicum_offer"
                 ) {
