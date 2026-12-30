@@ -7,15 +7,21 @@
 
 import SwiftUI
 
+// MARK: - Constants
+
 private enum Constants {
     static let storyHeight: CGFloat = 140
     static let storyWidth: CGFloat = 92
 }
 
 struct StoriesCollectionView: View {
+    
+    // MARK: - Properties
+    
     let stories: [Story]
     let onStorySelected: (Int) -> Void
     
+    // MARK: - View
 
     var body: some View {
         

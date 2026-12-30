@@ -8,9 +8,14 @@
 import SwiftUI
 
 struct ProgressBar: View {
+    
+    // MARK: - Properties
+    
     let numberOfSections: Int
     let progress: CGFloat
 
+    // MARK: - View
+    
     var body: some View {
         GeometryReader { geometry in
             ZStack(alignment: .leading) {
@@ -36,6 +41,8 @@ struct ProgressBar: View {
         }
     }
 }
+
+// MARK: - Mask Views
 
 private struct MaskView: View {
     var numberOfSections: Int

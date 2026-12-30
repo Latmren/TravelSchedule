@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct RouteSelectionView: View {
+    
+    // MARK: - Properties
+    
     @State private var from: RouteEndpoint?
     @State private var to: RouteEndpoint?
     @State private var stories = MockData.stories
@@ -16,6 +19,8 @@ struct RouteSelectionView: View {
     @State private var showJourneys = false
     @State private var selectedStoryIndex = 0
     @State private var isStoriesPresented = false
+    
+    // MARK: - View
 
     var body: some View {
         let initialStoryIndex = selectedStoryIndex
@@ -65,10 +70,14 @@ struct RouteSelectionView: View {
         
         .background(Color.ypWhite)
     }
+    
+    // MARK: - Actions
 
     private func swap() {
         (from, to) = (to, from)
     }
+    
+    // MARK: - View Builders
 
     private func directionButton(
         _ title: String,

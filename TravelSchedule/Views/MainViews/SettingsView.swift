@@ -8,8 +8,13 @@
 import SwiftUI
 
 struct SettingsView: View {
+    
+    // MARK: - Properties
+    
     @State private var showAgreement = false
     @AppStorage("isDarkMode") private var darkIsEnabled = false
+    
+    // MARK: - View
 
     var body: some View {
         VStack(spacing: 0) {

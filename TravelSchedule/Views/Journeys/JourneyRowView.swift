@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct JourneyRowView: View {
+    
     var journey: Journey
 
     var body: some View {

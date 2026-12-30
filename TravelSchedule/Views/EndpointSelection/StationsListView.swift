@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct StationsListView: View {
+    
+    // MARK: - Properties
+    
     var city: City
     @State private var searchString: String = ""
     @Binding var direction: RouteEndpoint?
@@ -20,6 +23,8 @@ struct StationsListView: View {
             }
 
     }
+    
+    // MARK: - View
 
     var body: some View {
         VStack(spacing: LayoutConstants.spacing16) {

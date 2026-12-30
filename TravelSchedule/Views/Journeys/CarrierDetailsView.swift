@@ -12,10 +12,15 @@ private enum Constants {
 }
 
 struct CarrierDetailsView: View {
+    
+    // MARK: - Properties
+    
     let journey: Journey
     private var carrier: CarrierInfo? {
         MockData.carrier(for: journey.carrierCode)
     }
+    
+    // MARK: - View
 
     var body: some View {
         VStack(alignment: .leading, spacing: LayoutConstants.spacing16) {

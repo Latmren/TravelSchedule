@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct StoriesView: View {
+    
+    // MARK: - Properties
 
     @Binding var stories: [Story]
     private var timerConfiguration: TimerConfiguration {
@@ -16,11 +18,15 @@ struct StoriesView: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var currentStoryIndex: Int
+    
+    // MARK: - Initialization
 
     init(stories: Binding<[Story]>, initialStoryIndex: Int = 0) {
         _stories = stories
         _currentStoryIndex = State(initialValue: initialStoryIndex)
     }
+    
+    // MARK: - View
 
     var body: some View {
         ZStack(alignment: .topTrailing) {

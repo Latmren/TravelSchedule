@@ -8,9 +8,14 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    // MARK: - Properties
+    
     @State private var selectedTab = 0
     @AppStorage("isDarkMode") private var isDarkMode = false
 
+    // MARK: - View
+    
     var body: some View {
         TabView(selection: $selectedTab) {
             RouteSelectionView()
@@ -39,6 +44,8 @@ struct ContentView: View {
             //testStationsList()
         }
     }
+    
+    // MARK: - Tab Icon
 
     private func tabIcon(
         _ resource: ImageResource,

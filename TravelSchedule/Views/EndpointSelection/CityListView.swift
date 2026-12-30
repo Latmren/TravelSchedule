@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct CityListView: View {
+    
+    // MARK: - Properties
 
     @State private var searchString: String = ""
     @Binding var direction: RouteEndpoint?
@@ -19,6 +21,9 @@ struct CityListView: View {
                 $0.name.localizedCaseInsensitiveContains(searchString)
             }
     }
+    
+    // MARK: - View
+    
     var body: some View {
         NavigationStack {
             VStack(spacing: LayoutConstants.spacing16) {

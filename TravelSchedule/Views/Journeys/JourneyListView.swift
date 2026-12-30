@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct JourneyListView: View {
+    
+    // MARK: - Properties
+    
     @Binding var isPresented: Bool
     @State private var showTimeTweaks = false
     @State private var selectedJourney: Journey?
@@ -37,6 +40,8 @@ struct JourneyListView: View {
             return matchesRoute && matchesTime && matchesTransfers
         }
     }
+    
+    // MARK: - View
 
     var body: some View {
         NavigationStack {
@@ -109,6 +114,8 @@ struct JourneyListView: View {
             .background(Color.ypWhite)
         }
     }
+    
+    // MARK: - Private Views
 
     private func ensureTime(
         isPresented: Binding<Bool>,

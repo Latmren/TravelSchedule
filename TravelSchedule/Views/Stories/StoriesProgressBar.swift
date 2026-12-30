@@ -9,6 +9,9 @@ import Combine
 import SwiftUI
 
 struct StoriesProgressBar: View {
+    
+    // MARK: - Properties
+    
     let storiesCount: Int
     let timerConfiguration: TimerConfiguration
     let onStoryCompleted: () -> Void
@@ -16,6 +19,8 @@ struct StoriesProgressBar: View {
     @State private var currentProgress: CGFloat
     @State private var timer: Timer.TimerPublisher
     @State private var cancellable: Cancellable?
+    
+    // MARK: - Initialization
 
     init(
         storiesCount: Int,
@@ -34,6 +39,8 @@ struct StoriesProgressBar: View {
         )
         self.timer = Self.makeTimer(configuration: timerConfiguration)
     }
+    
+    // MARK: - View
 
     var body: some View {
         ProgressBar(numberOfSections: storiesCount, progress: currentProgress)
@@ -54,6 +61,9 @@ struct StoriesProgressBar: View {
                 }
             }
     }
+    
+    // MARK: - Timer Logic
+    
     private func timerTick() {
         withAnimation(.linear(duration: timerConfiguration.timerTickInterval)) {
             currentProgress = timerConfiguration.nextProgress(
@@ -72,6 +82,9 @@ struct StoriesProgressBar: View {
 }
 
 extension StoriesProgressBar {
+    
+    // MARK: - Timer Setup
+    
     private static func makeTimer(configuration: TimerConfiguration)
         -> Timer.TimerPublisher
     {

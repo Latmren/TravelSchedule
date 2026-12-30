@@ -13,8 +13,14 @@ private enum StoryControl {
 }
 
 struct StoriesTabView: View {
+    
+    // MARK: - Properties
+    
     let stories: [Story]
     @Binding var currentStoryIndex: Int
+    
+    
+    // MARK: - View
 
     var body: some View {
         GeometryReader { geometry in
@@ -35,6 +41,8 @@ struct StoriesTabView: View {
             .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
         }
     }
+    
+    // MARK: - Story Navigation
 
     private func didTapStory(_ control: StoryControl) {
         switch control {

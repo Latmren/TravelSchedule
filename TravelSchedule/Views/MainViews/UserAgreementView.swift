@@ -8,6 +8,8 @@
 import SwiftUI
 import WebKit
 
+// MARK: - UIViewRepresentable
+
 private struct WebPageView: UIViewRepresentable {
 
     let url: URL
@@ -42,6 +44,8 @@ private struct WebPageView: UIViewRepresentable {
             uiView.reload()
         }
     }
+    
+    // MARK: - Theme Handling
 
     private func setThemeCookie(
         for webView: WKWebView,
@@ -72,6 +76,8 @@ private struct WebPageView: UIViewRepresentable {
                 }
             }
     }
+    
+    // MARK: - Coordinator
 
     final class Coordinator {
         var appliedColorScheme: ColorScheme?
@@ -80,8 +86,13 @@ private struct WebPageView: UIViewRepresentable {
 }
 
 struct UserAgreementView: View {
+    
+    // MARK: - Properties
+    
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
+    
+    // MARK: - View
 
     var body: some View {
         NavigationStack {

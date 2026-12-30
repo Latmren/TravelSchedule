@@ -8,11 +8,16 @@
 import SwiftUI
 
 struct SearchBarView: View {
+    
+    // MARK: - Properties
+    
     @Binding var searchText: String
     @FocusState private var isSearching: Bool
     @Environment(\.colorScheme) private var colorScheme
     
     var placeholder = "Введите запрос"
+    
+    // MARK: - View
 
     var body: some View {
         HStack(spacing: 0) {

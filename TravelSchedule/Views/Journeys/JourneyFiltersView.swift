@@ -8,12 +8,17 @@
 import SwiftUI
 
 struct JourneyFiltersView: View {
+    
+    // MARK: - Properties
+    
     @Binding var isPresented: Bool
     @Binding private var appliedPeriods: Set<DeparturePeriod>
     @Binding private var appliedTransfers: Bool
 
     @State private var selectedPeriods: Set<DeparturePeriod>
     @State private var includeTransfers: Bool
+    
+    // MARK: - Initialization
 
     init(
         isPresented: Binding<Bool>,
@@ -31,6 +36,8 @@ struct JourneyFiltersView: View {
             initialValue: includeTransfers.wrappedValue
         )
     }
+    
+    // MARK: - View
 
     var body: some View {
         NavigationStack {
@@ -55,6 +62,8 @@ struct JourneyFiltersView: View {
             .background(Color.ypWhite)
         }
     }
+    
+    // MARK: - Private Views
 
     private func applyButton() -> some View {
         Button {
