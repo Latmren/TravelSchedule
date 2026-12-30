@@ -16,14 +16,14 @@ struct ErrorView: View {
             Color.ypWhite
                 .ignoresSafeArea()
 
-            VStack(spacing: 16) {
+            VStack(spacing: LayoutConstants.spacing16) {
                 Image(error.image)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 223, height: 223)
 
                 Text(error.title)
-                    .font(.system(size: 24, weight: .bold))
+                    .font(.bold24)
                     .foregroundStyle(.ypBlack)
             }
         }

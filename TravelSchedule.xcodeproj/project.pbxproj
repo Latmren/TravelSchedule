@@ -45,11 +45,22 @@
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		1B01A1CD30CEF7C50046E2C3 /* Exceptions for "TravelSchedule" folder in "Copy Bundle Resources" phase from "TravelSchedule" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = 1BE3017530AE18B500D33A7A /* Resources */;
+			membershipExceptions = (
+				"Helpers/Font+Extension.swift",
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		1BE3017930AE18B500D33A7A /* TravelSchedule */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				1BE3027330AE5A5800D33A7A /* Exceptions for "TravelSchedule" folder in "TravelSchedule" target */,
+				1B01A1CD30CEF7C50046E2C3 /* Exceptions for "TravelSchedule" folder in "Copy Bundle Resources" phase from "TravelSchedule" target */,
 			);
 			path = TravelSchedule;
 			sourceTree = "<group>";
