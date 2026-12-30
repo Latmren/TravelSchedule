@@ -16,7 +16,7 @@ extension Font {
     }
     
     static var bold17: Font {
-        Font.system(size: 24, weight: .bold)
+        Font.system(size: 17, weight: .bold)
     }
     
     static var regular24: Font {
